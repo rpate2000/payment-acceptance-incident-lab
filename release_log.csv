@@ -1,0 +1,7 @@
+minute,clock,event,owner,scope
+45,09:45,Bundle 18 released,Technology,App saved card only
+50,09:50,First signal opened,Operations,Checkout failures
+65,10:05,Evidence package escalated,Operations,App saved card only
+100,10:40,Bundle 17 restored,Technology,App saved card only
+130,11:10,Third observation bucket ends,Operations,Readout waits for outcome observation
+142,11:22,Third outcome horizon plus ingestion buffer,Operations,Recheck duplicate approvals and publish verification
