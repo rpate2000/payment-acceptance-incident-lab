@@ -24,6 +24,17 @@
  $('gate-title').textContent=d.windows.every(w=>w.pass)?'3 of 3 recovery windows passed':'Recovery threshold not met';
  $('gate-rule').textContent='Each 10-minute window: failure rate at or below '+rate(d.threshold)+', zero CFG_REJECT events on first attempt, and no duplicate approvals within the observed intent horizon.';
  $('gates').innerHTML=d.windows.map(w=>'<div class="gate"><time>'+clock(w.start)+'–'+clock(w.end)+'</time><strong>'+rate(w.rate)+'</strong><small>'+w.fail+' of '+w.n+'</small><b>'+ (w.pass?'PASS':'REVIEW') +'</b></div>').join('');
+ const simRate=$('sim-rate'),simVolume=$('sim-volume');
+ function modelRecovery(){
+  const limit=simRate.valueAsNumber, volume=simVolume.valueAsNumber;
+  if(!Number.isFinite(limit)||limit<0||limit>100||!Number.isInteger(volume)||volume<0||volume>10000){$('sim-result').textContent='Enter a rate from 0 to 100 and a whole attempt count from 0 to 10,000.';$('sim-gates').replaceChildren();return;}
+  const rows=d.windows.map(w=>{const reasons=[];if(w.n<volume)reasons.push('Volume below minimum');if(w.rate*100>limit)reasons.push('Failure rate above limit');if(w.cfg!==0||w.duplicate!==0)reasons.push('Hard control failed');return [w,reasons]});
+  $('sim-result').textContent=rows.filter(([,r])=>!r.length).length+' of '+rows.length+' windows pass these assumptions. Zero configuration rejects and duplicate approvals remain mandatory.';
+  $('sim-gates').innerHTML=rows.map(([w,reasons])=>'<div class="gate"><time>'+clock(w.start)+'–'+clock(w.end)+'</time><small>'+w.n+' attempts · '+rate(w.rate)+'</small><b class="'+(reasons.length?'review':'')+'">'+(reasons.length?reasons.join('; '):'PASS')+'</b></div>').join('');
+ }
+ simRate.addEventListener('input',modelRecovery);simVolume.addEventListener('input',modelRecovery);
+ $('sim-reset').addEventListener('click',()=>{simRate.value=String(100*d.threshold);simVolume.value='0';modelRecovery();});
+ simRate.value=String(100*d.threshold);modelRecovery();
  $('lineage').textContent=num(d.source_rows)+' source rows, including revisions and redeliveries. '+num(d.intents)+' unique intents after staging.';
  const paintAudit=()=>{$('sample').innerHTML=table(['Intent','Time','Merchant','First response','Approved at'],d.sample[$('outcome').value].slice(0,6).map(r=>[r.intent,clock(r.minute),r.merchant,r.first_code,r.approved_at===null?'—':clock(r.approved_at)]),'Selected intent evidence');};
  $('outcome').addEventListener('change',paintAudit);paintAudit();

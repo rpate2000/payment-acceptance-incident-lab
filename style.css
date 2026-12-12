@@ -12,3 +12,5 @@ section[id]{padding-top:clamp(22px,3vw,40px);scroll-margin-top:8px}.section-head
 
 /* Signal yellow control brief. Maroon still means incident impact. */
 .hero{background:#f3eb86;padding-inline:clamp(10px,3vw,38px)}.hero h1 em{color:#462e15}.hero-tag{color:#4e3817}.sequence{border-inline-start:4px solid #907919}.bar{border-bottom-color:#77725b}
+
+.case-knobs{border:1px solid var(--line);padding:.8rem;margin:1rem 0;min-width:0}.case-knobs legend{font-weight:800}.case-knobs label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;margin:.5rem 0;font-size:.84rem;font-weight:650}.case-knobs input{width:5.5rem;color:var(--ink);padding:.26rem;border:1px solid #77725b;background:white}.case-knobs button{padding:.34rem .65rem;background:#f3eb86;color:var(--ink);border:1px solid #77725b}.case-knobs .gate b.review{color:#64252b;background:#f7dfe1}

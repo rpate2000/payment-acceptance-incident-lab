@@ -35,3 +35,7 @@ Open localhost:8080. The generator writes raw event CSV, intent fact CSV and the
 
 ## Scope and guardrails
 All records, processor codes, times and companies are fictional. No card numbers, contact details or real transaction logs. “Approved” refers only to an observed authorization response. No capture, clearing, actual settlement, chargebacks or later conversion is modeled. The result inside the fixture does not represent a personal employment outcome or a production control recommendation.
+
+### Recovery policy simulator
+
+Adjust the maximum first-attempt failure rate and the minimum observed attempts for each ten-minute window. Results recalculate immediately and preserve the original recorded recovery checks above the simulator. Configuration rejects and duplicate approvals are hard failures in every scenario; this is not a production approval gate.
